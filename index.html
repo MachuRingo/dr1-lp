@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自分の商談メモ（仮称）｜商談のあと3分喋るだけ、次の一手と期日が残る</title>
+<meta name="description" content="商談直後に音声で喋るだけで、次の一手・期日・宿題が構造化された「自分の商談メモ」になる開発中サービス。日報やSFAのためじゃない、明日の自分のための記録。無料モニター募集中。">
+<style>
+  :root{
+    --navy:#0a2d5a; --blue:#084aa0; --light:#e9f3fb; --yellow:#fad764;
+    --ink:#1c2733; --muted:#5a6a7a; --line:#d7e3ef; --white:#fff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; color:var(--ink); line-height:1.8; background:var(--white);}
+  .wrap{max-width:880px; margin:0 auto; padding:0 20px;}
+  header{background:var(--navy); color:var(--white); padding:64px 0 56px; text-align:center;}
+  .badge{display:inline-block; background:var(--yellow); color:var(--navy); font-weight:700; border-radius:999px; padding:6px 22px; font-size:14px; margin-bottom:26px;}
+  h1{font-size:clamp(26px,5.4vw,42px); line-height:1.45; font-weight:800; margin-bottom:20px;}
+  header p.sub{font-size:clamp(15px,2.6vw,18px); color:#cfe2f5; margin-bottom:34px;}
+  .cta{display:inline-block; background:var(--yellow); color:var(--navy); font-weight:800; font-size:17px; text-decoration:none; border-radius:999px; padding:16px 42px;}
+  .cta:hover{opacity:.9;}
+  .cta-note{margin-top:14px; font-size:13px; color:#9db9d6;}
+  section{padding:56px 0;}
+  section.alt{background:var(--light);}
+  h2{font-size:clamp(21px,4vw,28px); color:var(--navy); text-align:center; margin-bottom:32px; line-height:1.5;}
+  ul.pains{list-style:none; max-width:680px; margin:0 auto;}
+  ul.pains li{background:var(--white); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:12px; font-size:15.5px;}
+  .src{max-width:680px; margin:18px auto 0; font-size:12.5px; color:var(--muted);}
+  .demo{display:grid; grid-template-columns:1fr; gap:16px; max-width:760px; margin:0 auto;}
+  @media(min-width:760px){.demo{grid-template-columns:1fr 1fr;}}
+  .panel{border:1px solid var(--line); border-radius:14px; padding:24px 22px; background:var(--white);}
+  .panel h3{font-size:15px; margin-bottom:12px;}
+  .panel.before h3{color:var(--muted);}
+  .panel.after{border-color:var(--blue); box-shadow:0 2px 14px rgba(8,74,160,.08);}
+  .panel.after h3{color:var(--blue);}
+  .panel p{font-size:14.5px; white-space:pre-wrap;}
+  .panel .next{background:var(--light); border-radius:10px; padding:12px 14px; margin-bottom:14px; font-size:14.5px;}
+  .panel .next strong{color:var(--navy);}
+  .note{max-width:760px; margin:16px auto 0; font-size:12.5px; color:var(--muted);}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+  .card{background:var(--white); border:1px solid var(--line); border-radius:14px; padding:24px 22px;}
+  .card h3{color:var(--blue); font-size:17px; margin-bottom:8px;}
+  .card p{font-size:14.5px; color:var(--ink);}
+  .monitor{background:var(--navy); color:var(--white); border-radius:16px; padding:36px 30px; text-align:center;}
+  .monitor h2{color:var(--white); margin-bottom:16px;}
+  .monitor p{color:#cfe2f5; font-size:15.5px; margin-bottom:26px;}
+  details{border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:12px; background:var(--white);}
+  summary{font-weight:700; color:var(--navy); cursor:pointer; font-size:15.5px;}
+  details p{margin-top:10px; font-size:14.5px;}
+  .final{text-align:center;}
+  footer{background:var(--navy); color:#9db9d6; text-align:center; padding:28px 0; font-size:13px;}
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">開発中サービス｜無料モニター募集中</span>
+    <h1>商談のあと、3分喋るだけ。</h1>
+    <p class="sub">次の一手と期日が残る「自分の商談メモ」。<br>帰社してから思い出して書く作業を、なくします。</p>
+    <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSe5K5Aun7Bxhhcb1D8VJnXECBnyWU4gNKgv4uGafFRF-USizw/viewform" target="_blank" rel="noopener">無料モニターに申し込む</a>
+    <p class="cta-note">日報やSFAのためじゃない。明日の自分のための記録です</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>商談の記録、どれくらい残せていますか？</h2>
+    <ul class="pains">
+      <li>調査では、商談の<strong>約6割</strong>でSFAへの記録に抜け漏れがあると、営業マネージャーが答えています。</li>
+      <li>訪問営業が商談そのものに使える時間は、1日の<strong>2〜3割</strong>だけ。残りは移動と事務と報告です。</li>
+      <li>書くのが面倒なんじゃない。<strong>「思い出す」こと自体が、もう一つの仕事</strong>になっている。</li>
+    </ul>
+    <p class="src">出所：営業マネージャー調査（2026年、SFA導入企業の営業マネージャー109名）／フィールドセールス実態調査2026（訪問営業370名）</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>商談直後の車内メモが、こう変わります</h2>
+    <div class="demo">
+      <div class="panel before">
+        <h3>Before｜音声メモの文字起こし（そのまま）</h3>
+        <p>えーっと、タナカ製作所、鈴木さんと話してきた。工場の空調の更新の件。前向きではあるんだけど、やっぱり金額がネックで。電気代が今、月だいたい8万くらいかかってるらしくて、そこが下がるなら社長にも話しやすいって言ってた。あ、そうだ、補助金が使えるかどうか聞かれたんだけど、その場では分からなくて、調べるって言っちゃった。来週の水曜、見積を持ってもう一回行く約束はした。社長が決裁するらしいから、社長向けに費用対効果が分かる資料もあった方がいいかも。あと鈴木さん、既存の業者さんの対応が遅いのが不満みたいで、そこも刺さりそう。</p>
+      </div>
+      <div class="panel after">
+        <h3>After｜自分の商談メモ</h3>
+        <div class="next">
+          <strong>次の一手：</strong>見積と社長向け費用対効果資料を持参して再訪する<br>
+          <strong>期日：</strong>来週水曜日<br>
+          <strong>相手が動く条件：</strong>社長決裁（鈴木さんは前向き、金額が焦点）
+        </div>
+        <p>提案の事実：タナカ製作所・鈴木様に工場空調の更新を提案
+反応・温度感：前向き。ただし金額がネック
+ニーズ・課題：電気代が月約8万円で負担。既存業者の対応の遅さにも不満
+宿題：補助金の適用可否を確認する（次回訪問までに回答）</p>
+      </div>
+    </div>
+    <p class="note">※デモの内容はすべて架空のケースです。音声に含まれていない情報を、勝手に書き加えることはありません。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>整形の「型」は、営業研修の基準に沿っています</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>結論ファースト</h3>
+        <p>経緯や言い訳から入らない。結果と次の一手を先に置く、研修で教わる報告の型そのままに整形します。</p>
+      </div>
+      <div class="card">
+        <h3>次の一手と期日を必ず残す</h3>
+        <p>期日が空欄の案件は、止まっている案件。音声に無ければ、勝手に補わず「未記入」として聞き返します。</p>
+      </div>
+      <div class="card">
+        <h3>曖昧な数字を通さない</h3>
+        <p>「10件くらい」「3割程度」は、そのまま記録にしません。固有名詞と数字は原文のまま、正確に残します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>できること（予定）</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1. 案件メモ</h3>
+        <p>次の一手・期日・条件、提案内容、温度感、ニーズ、宿題を、案件ごとに構造化して蓄積します。</p>
+      </div>
+      <div class="card">
+        <h3>2. 明日の段取り</h3>
+        <p>翌朝開けば、今日やる一手・持ち越し・宿題の期限が一覧で分かります。</p>
+      </div>
+      <div class="card">
+        <h3>3. 提出用への変換</h3>
+        <p>日報形式やSFA貼り付け用テキストへの変換、お礼メールの下書きも出せます。提出は、その先の話。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="monitor">
+      <h2>無料モニター募集中</h2>
+      <p>正式版の想定価格は<strong>月額1,980円</strong>です。モニター期間中は無料。<br>「この価格で使うかどうか」を申込時に正直に聞かせてください。それが今回の検証です。</p>
+      <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSe5K5Aun7Bxhhcb1D8VJnXECBnyWU4gNKgv4uGafFRF-USizw/viewform" target="_blank" rel="noopener">モニターに申し込む</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>よくある質問</h2>
+    <details>
+      <summary>会社のSFAや日報の代わりになりますか？</summary>
+      <p>代わりではなく、その前段です。まず自分のメモとして残し、提出が必要な先には変換して出せます。</p>
+    </details>
+    <details>
+      <summary>音声や商談内容はどう扱われますか？</summary>
+      <p>モニター版のデータの取り扱いは、申込時に明示します。実在の顧客情報をデモ等に使うことはありません。</p>
+    </details>
+    <details>
+      <summary>どんな営業向けですか？</summary>
+      <p>訪問・外回り中心の営業を想定しています。内勤中心の場合は、合わない可能性があります。</p>
+    </details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>昨日の自分が、今日の自分を助ける記録を。</h2>
+    <a class="cta" style="background:var(--navy); color:var(--white);" href="https://docs.google.com/forms/d/e/1FAIpQLSe5K5Aun7Bxhhcb1D8VJnXECBnyWU4gNKgv4uGafFRF-USizw/viewform" target="_blank" rel="noopener">無料モニターに申し込む</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">自分の商談メモ（仮称）｜開発中サービスのモニター募集ページです</div>
+</footer>
+
+</body>
+</html>
